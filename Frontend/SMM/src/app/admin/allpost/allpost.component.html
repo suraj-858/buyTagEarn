@@ -1,0 +1,38 @@
+<app-adminnavbar></app-adminnavbar>
+<div class="adjectmargin">
+  <table #dataTable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" datatable class="row-border hover">
+        <thead>
+            <tr>
+                <th>SN</th>
+                <th>BrandName</th>
+                <th>Product Name</th>
+                <th>Product Type</th>
+                <th>Is Tag</th>
+                <th>Is Paid</th>
+                <th>User Name</th>
+                <th>Created Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let post of posts; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{post.BrandName}}</td>
+                <td>{{post.ProductName}}</td>
+                <td>{{post.ProductType}}</td>
+                <td>{{post.IsTag}}</td>
+                <td>{{post.IsPaid}}</td>
+                <td>{{post.UserName}}</td>
+                <td>{{post.CreatedDate}}</td>
+                <td>
+                    <button *ngIf="post.IsApproved == 0" class="btn btn-primary" (click)="approved(post.UserPostId, 1)">Approved</button>
+                    <button *ngIf="post.IsApproved == 1" class="btn btn-secondary" (click)="approved(post.UserPostId, 0)"> Cancel</button>
+                    <a class="btn btn-primary ms-2" title="View Post On Instagram" href="{{post.PostUrl}}" target="_blank"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                </td>
+
+            </tr>
+        </tbody>
+
+    </table>
+</div>
+
